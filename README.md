@@ -10,16 +10,17 @@ A warm, dark theme for Jellyfin's web interface, with colors taken from the plan
 | `theme.css` | The theme's source |
 | `banner.js` | A featured banner on the home page: three picks based on what each person watched, three random. Also posters for search suggestions |
 | `rows.js` | Extra home rows: Because you watched, genre tiles, changing themes, collections and forgotten gems |
+| `details.js` | Tabs on movie, show, season, episode and collection pages: Suggested, Extras, Cast, Scenes and Details, plus a button for audio and subtitles |
 | `build.py` | Puts `theme.css` and the pictures together into `jupiter.css` |
 | `art/` | The planet and logo, with the Python scripts that drew them |
 
 ## Install
 
 1. **Theme:** paste `jupiter.css` into Dashboard > Branding > Custom CSS and save. It works without the scripts.
-2. **Banner and rows (optional):** these need the third-party JavaScript Injector plugin (used here with version 4.2.0.0). Add `banner.js` and `rows.js` as two separate scripts, with "Requires authentication" off so they can start early. A plugin like this can run any code in everyone's browser, so check it before you install it.
+2. **Banner, rows and tabs (optional):** these need the third-party JavaScript Injector plugin (used here with version 4.2.0.0). Add `banner.js`, `rows.js` and `details.js` as separate scripts, with "Requires authentication" off so they can start early. A plugin like this can run any code in everyone's browser, so check it before you install it.
 3. Close Jellyfin fully and open it again, twice. Devices keep a saved copy of the theme, so the first opening can show the old one.
 
-To undo it, clear the Custom CSS box and remove the two scripts.
+To undo it, clear the Custom CSS box and remove the scripts.
 
 ## Good to know
 
