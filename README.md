@@ -1,0 +1,34 @@
+# Jupiter, a Jellyfin theme
+
+A warm, dark theme for Jellyfin's web interface, with colors taken from the planet. Made for Jellyfin 12.4 and used in the browser and the Android app. Everything is original and self-contained: no outside stylesheets, fonts or pictures.
+
+## What's in it
+
+| File | What it does |
+|---|---|
+| `jupiter.css` | The finished theme. Generated, so edit `theme.css` instead |
+| `theme.css` | The theme's source |
+| `banner.js` | A featured banner on the home page: three picks based on what each person watched, three random. Also posters for search suggestions |
+| `rows.js` | Extra home rows: Because you watched, genre tiles, changing themes, collections and forgotten gems |
+| `build.py` | Puts `theme.css` and the pictures together into `jupiter.css` |
+| `art/` | The planet and logo, with the Python scripts that drew them |
+
+## Install
+
+1. **Theme:** paste `jupiter.css` into Dashboard > Branding > Custom CSS and save. It works without the scripts.
+2. **Banner and rows (optional):** these need the third-party JavaScript Injector plugin (used here with version 4.2.0.0). Add `banner.js` and `rows.js` as two separate scripts, with "Requires authentication" off so they can start early. A plugin like this can run any code in everyone's browser, so check it before you install it.
+3. Close Jellyfin fully and open it again, twice. Devices keep a saved copy of the theme, so the first opening can show the old one.
+
+To undo it, clear the Custom CSS box and remove the two scripts.
+
+## Good to know
+
+- The scripts talk only to your own Jellyfin server. They save the next visit's picks and a copy of the theme in the browser.
+- The theme hides "My Media" on the home page and the count badges on posters.
+- A major Jellyfin update may break parts of it.
+
+## Changing it
+
+Edit `theme.css`, run `python3 build.py`, and paste the new `jupiter.css` into Jellyfin.
+
+The drawing scripts need NumPy, SciPy and Pillow, and take the picture size in pixels: `python3 art/render-jupiter.py 1000`. They save a PNG, which then has to be converted to WebP. The background color was also adjusted slightly for `jupiter.webp`, so a fresh render won't match it exactly.
