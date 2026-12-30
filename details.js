@@ -25,6 +25,9 @@
   css.textContent = `
     .jup-wait .detailPageSecondaryContainer, .jup-wait :is(.itemTags, .itemExternalLinks, .itemDetailsGroup, .trackSelections) { visibility: hidden; }
     /* Room for the tallest usual row, so switching tabs doesn't make the page jump */
+    /* Until we know if there is artwork, don't show a layout that may be about to change */
+    .layout-desktop .jup-wait :is(.detailPagePrimaryContainer, .detailLogo) { visibility: hidden; }
+    .jup-stale .backdropContainer, .layout-desktop body:has(.jup-wait:not(.hide)) .backdropContainer { opacity: 0; }
     .jup-tabbed .detailPageSecondaryContainer { min-height: 33rem; box-sizing: border-box; }
     .jup-tabbed .jup-off { display: none !important; }
     .jup-tabs { position: relative; z-index: 1; display: flex; gap: 1.9rem; width: fit-content; max-width: 100%; margin: .4rem 0 .9rem; overflow-x: auto; scrollbar-width: none; }
@@ -71,13 +74,26 @@
   const mark = (e, cls, on) => { if (e.classList.contains(cls) !== on) e.classList.toggle(cls, on); };
   const state = new WeakMap();
 
-  function kind(id) {
+  function look(id) {
     const ask = async () => {
       for (let i = 0; i < 20 && !window.ApiClient?.getCurrentUserId?.(); i++) await new Promise(r => setTimeout(r, 100));
-      return (await window.ApiClient.getItem(window.ApiClient.getCurrentUserId(), id)).Type;
+      return (await window.ApiClient.getItem(window.ApiClient.getCurrentUserId(), id));
     };
     return Promise.race([ask(), new Promise(r => setTimeout(r, 4000))]).catch(() => null);
   }
+
+  /* Will Jellyfin show artwork behind this page? It only says so once the picture has arrived */
+  function artwork(page, item) {
+    const mine = name => localStorage.getItem(window.ApiClient.getCurrentUserId() + '-' + name);
+    const has = item?.BackdropImageTags?.length || item?.ParentBackdropItemId && item.ParentBackdropImageTags?.length;
+    mark(page, 'jup-lit', !!has && (mine('detailsBanner') !== 'false' || mine('enableBackdrops') === 'true'));
+    if (idNow() !== item?.Id) return; /* already on another page */
+    owner = has && (item.BackdropImageTags?.length ? item.Id : item.ParentBackdropItemId);
+    fresh();
+  }
+  /* Until this page's own picture arrives, hide the one left over from the page before */
+  let owner = null;
+  const fresh = () => mark(document.documentElement, 'jup-stale', !!owner && !document.querySelector(`.displayingBackdropImage[data-url*="/Items/${owner}/"]`));
 
   /* ---- Audio and subtitles button ---- */
   function closePops(except) {
@@ -222,8 +238,9 @@
     if (old?.bar) {
       /* Jellyfin reused this page for something else: keep the tabs, forget the choice */
       Object.assign(old, { id, picked: null, patience: Date.now() + 2500 });
-      const type = await kind(id);
+      const item = await look(id), type = item?.Type;
       if (old.id !== id) return;
+      artwork(page, item);
       if (TABS[type]) old.type = type;
       draw(page);
       return;
@@ -231,8 +248,11 @@
     state.set(page, { id });
     page.classList.add('jup-wait');
     try {
-      const type = await kind(id);
-      if (state.get(page).id === id && TABS[type]) setUp(page, type);
+      const item = await look(id), type = item?.Type;
+      if (state.get(page).id === id) {
+        artwork(page, item);
+        if (TABS[type]) setUp(page, type);
+      }
     } catch (e) {
       console.error('Jupiter details:', e);
       page.classList.remove('jup-tabbed');
@@ -243,7 +263,11 @@
   const idNow = () => new URLSearchParams(location.hash.split('?')[1]).get('id');
   document.addEventListener('viewbeforeshow', e => {
     closePops();
+    owner = null;
+    fresh();
     if (e.target.id === 'itemDetailPage') visit(e.target, e.detail?.params?.id || idNow());
   });
   visit(document.querySelector('#itemDetailPage:not(.hide)'), idNow());
+  /* Pictures are swapped by changing this attribute */
+  new MutationObserver(fresh).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['data-url'] });
 })();

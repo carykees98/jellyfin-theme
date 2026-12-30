@@ -218,7 +218,8 @@ img[src*="icon-transparent"] { content: var(--jup-logo); }
 .layout-desktop .itemBackdrop:not([style*="url"]) ~ .detailPageWrapperContainer .detailRibbon { display: block; margin-top: 0; height: auto; }
 
 /* Wide windows: full-width artwork with the title over it. Works whether the
-   viewer has "Backdrops" on (page artwork) or off (banner artwork). */
+   viewer has "Backdrops" on (page artwork) or off (banner artwork).
+   details.js adds .jup-lit when artwork is on its way, so slow connections get this layout from the start. */
 @media (min-width: 62.5em) {
   .layout-desktop body:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
     opacity: 1;
@@ -226,7 +227,7 @@ img[src*="icon-transparent"] { content: var(--jup-logo); }
       linear-gradient(90deg, rgb(15 12 14 / .9), rgb(15 12 14 / .4) 42%, transparent 70%),
       linear-gradient(transparent 45%, rgb(15 12 14) 92%);
   }
-  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"]) #itemDetailPage .itemBackdrop {
+  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"], .jup-lit:not(.hide)) #itemDetailPage .itemBackdrop {
     height: 82vh;
     background-attachment: scroll;
     background-position: 50% 18%;
@@ -237,25 +238,25 @@ img[src*="icon-transparent"] { content: var(--jup-logo); }
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(90deg, rgb(15 12 14 / .9), rgb(15 12 14 / .4) 42%, transparent 70%);
   }
-  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"]) #itemDetailPage .detailPageWrapperContainer {
+  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"], .jup-lit:not(.hide)) #itemDetailPage .detailPageWrapperContainer {
     margin-top: -20rem;
     background: linear-gradient(transparent, rgb(15 12 14 / .82) 20rem, rgb(15 12 14) 38rem);
   }
-  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"]) #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer { display: none; }
-  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"]) #itemDetailPage .detailRibbon {
+  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"], .jup-lit:not(.hide)) #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer { display: none; }
+  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"], .jup-lit:not(.hide)) #itemDetailPage .detailRibbon {
     display: block; height: auto; margin-top: 0; padding: 0 3.3%; background: none;
   }
-  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"]) #itemDetailPage .detailPagePrimaryContent { padding-left: 3.3%; padding-top: 0; }
-  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"]) #itemDetailPage .itemName:not(.subtitle) { font-size: clamp(2rem, 3.4vw, 3.4rem); margin: 0 0 .2em; }
-  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"]) #itemDetailPage .detailLogo {
+  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"], .jup-lit:not(.hide)) #itemDetailPage .detailPagePrimaryContent { padding-left: 3.3%; padding-top: 0; }
+  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"], .jup-lit:not(.hide)) #itemDetailPage .itemName:not(.subtitle) { font-size: clamp(2rem, 3.4vw, 3.4rem); margin: 0 0 .2em; }
+  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"], .jup-lit:not(.hide)) #itemDetailPage .detailLogo {
     left: 3.3%; right: auto; top: calc(82vh - 31rem); width: 30vw; height: 10rem;
     background-position: left bottom;
   }
   /* The logo already shows the title; keep the text for screen readers */
-  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"]) #itemDetailPage .detailLogo:not(.hide) ~ .detailPageWrapperContainer .itemName.parentNameLast {
+  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"], .jup-lit:not(.hide)) #itemDetailPage .detailLogo:not(.hide) ~ .detailPageWrapperContainer .itemName.parentNameLast {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
   }
-  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"]) #itemDetailPage .detailPagePrimaryContainer { min-height: 0; }
+  .layout-desktop body:has(.backgroundContainer.withBackdrop, .itemBackdrop[style*="url"], .jup-lit:not(.hide)) #itemDetailPage .detailPagePrimaryContainer { min-height: 0; }
   .layout-desktop .detailSection { display: flex; flex-direction: column; }
   .layout-desktop .detailSectionContent { order: -1; max-width: 46rem; }
   .layout-desktop .overview { font-size: 1.08rem; }
