@@ -111,10 +111,12 @@
     (row.querySelector('.btnReplay') || row.querySelector('.btnPlay') || row.lastElementChild).after(button);
     return { button, form };
   }
-  document.addEventListener('click', e => {
-    const at = e.target;
-    if (!at.closest?.('.jup-tracks, .jup-pop')) closePops();
-  }, true);
+  /* Close on a click outside, but only if the press began outside too: the Windows app opens its
+     dropdowns in a separate window, and letting go of the mouse then looks like a click elsewhere */
+  const inPop = e => !!e.target.closest?.('.jup-tracks, .jup-pop');
+  let pressedIn = false;
+  for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, e => { pressedIn = inPop(e); }, true);
+  document.addEventListener('click', e => { if (!pressedIn && !inPop(e)) closePops(); }, true);
   document.addEventListener('keydown', e => {
     const pop = e.key === 'Escape' && document.querySelector('.jup-pop.on');
     if (!pop) return;
