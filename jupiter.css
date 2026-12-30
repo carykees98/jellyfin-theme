@@ -147,9 +147,13 @@ body:has(#indexPage:not(.hide)):has(#jup-feature, script[src*="JavaScriptInjecto
 /* Changing titles: the old text leaves before the new text arrives */
 .jup-info { opacity: 0; transition: opacity .15s; }
 .on > .jup-info { opacity: 1; transition: opacity .5s .25s; }
-.jup-dots { position: absolute; z-index: 1; right: 3.3%; bottom: 5.5rem; display: flex; }
-.jup-dots button { width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: radial-gradient(circle, rgb(246 236 222 / .45) .22rem, transparent .26rem); cursor: pointer; }
-.jup-dots button[aria-current="true"] { background: radial-gradient(circle, #e26a42 .3rem, transparent .34rem); }
+.jup-dots { position: absolute; z-index: 1; right: 3.3%; bottom: 5.5rem; display: flex; align-items: center; }
+.jup-dots .jup-dot { width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: radial-gradient(circle, rgb(246 236 222 / .45) .22rem, transparent .26rem); cursor: pointer; }
+.jup-dots .jup-dot[aria-current="true"] { background: radial-gradient(circle, #e26a42 .3rem, transparent .34rem); }
+.jup-turn { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; border: 0; border-radius: 50%; background: none; color: rgb(246 236 222 / .8); font-size: 1.6rem; cursor: pointer; text-shadow: 0 1px 6px rgb(15 12 14); }
+.jup-turn .material-icons { font-size: inherit; }
+.jup-turn:hover { background: rgb(246 236 222 / .14); color: #f6ecde; }
+.jup-turn:focus-visible { outline: 3px solid #eebe82; outline-offset: -2px; }
 .layout-mobile .jup-art { object-position: 50% 0; }
 .layout-mobile .jup-dots { bottom: 3rem; left: 0; right: 0; justify-content: center; }
 .layout-mobile .jup-plot { -webkit-line-clamp: 2; }
@@ -183,12 +187,15 @@ img[src*="icon-transparent"] { content: var(--jup-logo); }
 .playedIndicator { box-shadow: 0 1px 6px rgb(0 0 0 / .5); }
 .itemProgressBar { height: .3rem; background: rgb(15 12 14 / .7); }
 .itemProgressBarForeground { background: var(--jup-stripe) !important; }
-@media (hover: hover) and (pointer: fine) {
-  .layout-desktop .card-hoverable .cardScalable { transition: transform .18s ease-out, box-shadow .18s ease-out; border-radius: var(--jf-card-borderRadius); }
-  /* Jellyfin clips each poster to its own box: lift that while pointing at one */
-  .layout-desktop .card-hoverable:hover { contain: layout style; position: relative; z-index: 2; }
-  .layout-desktop .card-hoverable:hover .cardScalable { transform: scale(1.035); box-shadow: 0 0 0 2px #eebe82, 0 14px 34px rgb(0 0 0 / .6); }
-}
+/* Pointing at a poster lifts it, with a gold edge and glow, and its title turns gold.
+   No check for a mouse here: laptops with a touchscreen can say they have none */
+.layout-desktop .card-hoverable .cardScalable { transition: transform .22s cubic-bezier(.2, .8, .3, 1.2), box-shadow .22s ease-out; border-radius: var(--jf-card-borderRadius); }
+.layout-desktop .card-hoverable .cardText-first, .layout-desktop .card-hoverable .cardText-first a { transition: color .22s ease-out; }
+/* Jellyfin clips each poster to its own box: lift that while pointing at one */
+.layout-desktop .card-hoverable:hover { contain: layout style; position: relative; z-index: 2; }
+.layout-desktop .card-hoverable:hover .cardScalable { transform: translateY(-.25rem) scale(1.07); box-shadow: 0 0 0 3px #eebe82, 0 0 22px rgb(238 190 130 / .45), 0 16px 36px rgb(0 0 0 / .7); }
+.layout-desktop .card-hoverable:hover .cardText { position: relative; z-index: 1; transform: translateY(.3rem); }
+.layout-desktop .card-hoverable:hover .cardText-first, .layout-desktop .card-hoverable:hover .cardText-first a { color: #eebe82 !important; }
 
 /* 5. Buttons, fields and menus */
 .raised, .button-submit, .emby-input, .emby-textarea, .emby-select-withcolor { border-radius: .5rem; }

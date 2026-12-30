@@ -17,7 +17,7 @@
     .jup-head button:hover { background: rgb(246 236 222 / .12); }
     .jup-head button:disabled { opacity: .3; cursor: default; }
     @media (hover: hover) and (pointer: fine) { .jup-head button { display: grid; place-items: center; } }
-    .jup-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: .3rem 3.3% .3rem; scroll-padding-left: 3.3%; margin-left: -.55rem; }
+    .jup-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 1.3rem 3.3% 1.3rem; scroll-padding-left: 3.3%; margin: -1rem 0 -1rem -.55rem; }
     .jup-tiles .jup-track { margin-left: -.3rem; }
     .jup-track::-webkit-scrollbar { display: none; }
     .jup-track > .card { flex: none; }
@@ -34,12 +34,12 @@
     .jup-lucky { background: linear-gradient(120deg, #f6ecde, #eebe82 55%, #e26a42); color: #2a1008; }
     .jup-lucky b { text-shadow: none; }
     .jup-track a:focus-visible, .jup-track button:focus-visible { outline: 3px solid #eebe82; outline-offset: 2px; }
-    @media (hover: hover) and (pointer: fine) { .jup-tile { transition: transform .18s ease-out, box-shadow .18s ease-out; } .jup-tile:hover { transform: scale(1.035); box-shadow: 0 0 0 2px #eebe82; } }
+    .layout-desktop .jup-tile { transition: transform .22s cubic-bezier(.2, .8, .3, 1.2), box-shadow .22s ease-out; } .layout-desktop .jup-tile:hover { z-index: 2; transform: translateY(-.15rem) scale(1.06); box-shadow: 0 0 0 3px #eebe82, 0 0 18px rgb(238 190 130 / .45); }
     .jup-wait .cardImageContainer::after { display: none; }
     .jup-wait .cardImageContainer, .jup-wait .jup-tile { background: rgb(246 236 222 / .09); }
     .jup-wait .cardText { visibility: hidden; }
     .jup-wait h2 { width: 14rem; flex: none; height: 1.3rem; border-radius: .4rem; background: rgb(246 236 222 / .11); }
-    @media (prefers-reduced-motion: reduce) { .jup-tile { transition: none !important; } }`;
+    @media (prefers-reduced-motion: reduce) { .jup-tile { transition: none !important; transform: none !important; } }`;
   document.head.append(css);
 
   const el = (tag, cls, text) => {
@@ -236,6 +236,7 @@
     if (!g) return a;
     const hue = HUES[n % HUES.length];
     a.href = `#/list?genreId=${g.id}&serverId=${window.ApiClient.serverId()}`;
+    a.style.background = hue; /* for engines without color-mix */
     a.style.background = `linear-gradient(135deg, ${hue}, color-mix(in srgb, ${hue} 55%, #0f0c0e))`;
     a.append(el('b', '', g.name), pic(picture(g.face, 'Primary', g.poster, 200)));
     return a;

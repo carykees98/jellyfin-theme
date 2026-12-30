@@ -153,7 +153,8 @@
       if (e === s.bar || e.classList.contains('hide')) continue;
       if (e === s.panel) { if (e.querySelector('a, .detailsGroupItem:not(.hide)')) groups.details = [e]; continue; }
       if (!e.querySelector('.card, .listItem, h2')) continue;
-      (groups[HOME[e.id] || 'main'] ||= []).push(e);
+      const g = HOME[e.id] || 'main';
+      (groups[g] = groups[g] || []).push(e);
     }
     const order = TABS[s.type].includes('main') || !groups.main ? TABS[s.type] : [...TABS[s.type], 'main'];
     const ready = order.filter(t => groups[t]);
@@ -215,7 +216,7 @@
     more.append(...page.querySelectorAll('.itemTags, .itemExternalLinks'));
     s.panel.append(facts, more);
     /* Jellyfin keeps the seasons, episodes or movies up beside the description */
-    box.prepend(s.bar, ...page.querySelectorAll('.detailSection > :is(.nextUpSection, .collectionItems, #listChildrenCollapsible)'));
+    box.prepend(s.bar, ...page.querySelectorAll('.detailSection > .nextUpSection, .detailSection > .collectionItems, .detailSection > #listChildrenCollapsible'));
     /* Similar titles first, then the collection it belongs to */
     const similar = box.querySelector(':scope > #similarCollapsible'), sets = box.querySelector(':scope > #collectionsCollapsible');
     if (similar && sets) similar.after(sets);
@@ -223,7 +224,7 @@
     s.tracks = addTracks(page);
     page.classList.add('jup-tabbed');
     let due = 0;
-    const later = () => { due ||= setTimeout(() => { due = 0; draw(page); }, 30); };
+    const later = () => { due = due || setTimeout(() => { due = 0; draw(page); }, 30); };
     const watch = new MutationObserver(later), what = { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] };
     watch.observe(box, what);
     if (s.tracks) watch.observe(s.tracks.form, what);

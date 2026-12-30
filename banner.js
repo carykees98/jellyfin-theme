@@ -97,7 +97,7 @@
 
   const artwork = (api, item) => item.art && item.wide === innerWidth ? item.art : api.getScaledImageUrl(item.Id, {
     type: 'Backdrop', tag: item.BackdropImageTags[0], quality: 88,
-    maxWidth: Math.min(innerWidth < 700 ? 1600 : 2560, Math.ceil(Math.max(innerWidth, innerHeight * 1.39) * Math.min(devicePixelRatio, 2) / 200) * 200)
+    maxWidth: Math.min(innerWidth < 700 ? 1600 : 3840, Math.ceil(Math.max(innerWidth, innerHeight * 1.39) * Math.min(devicePixelRatio, 2) / 200) * 200)
   });
 
   const logoUrl = (api, item) => item.logo || api.getScaledImageUrl(item.Id, { type: 'Logo', tag: item.ImageTags.Logo, maxWidth: 800, quality: 90 });
@@ -350,11 +350,11 @@
       now = i;
       load(i);
       slides.forEach((s, n) => { s.classList.toggle('on', n === i); s.inert = n !== i; });
-      [...dots.children].forEach((d, n) => d.setAttribute('aria-current', n === i));
+      dots.querySelectorAll('.jup-dot').forEach((d, n) => d.setAttribute('aria-current', n === i));
       setTimeout(() => { load((i + 1) % slides.length); load((i + slides.length - 1) % slides.length); }, 900);
     };
     Items.forEach((item, i) => {
-      const d = el('button');
+      const d = el('button', 'jup-dot');
       d.type = 'button';
       d.setAttribute('aria-label', `Show ${item.Name}`);
       d.onclick = () => { show(i); start(); };
@@ -369,6 +369,17 @@
       }, SECONDS * 1000);
     };
     const step = by => { show((now + by + slides.length) % slides.length); start(); };
+    const arrow = (icon, label, by) => {
+      const b = el('button', 'jup-turn'), i = el('span', `material-icons ${icon}`);
+      b.type = 'button';
+      b.setAttribute('aria-label', label);
+      i.setAttribute('aria-hidden', 'true');
+      b.append(i);
+      b.onclick = () => step(by);
+      return b;
+    };
+    dots.prepend(arrow('chevron_left', 'Previous title', -1));
+    dots.append(arrow('chevron_right', 'Next title', 1));
     if (slides.length > 1) {
       /* Swipe left or right on a touch screen. Kept from reaching Jellyfin, which may use swipes itself */
       let from = null;
